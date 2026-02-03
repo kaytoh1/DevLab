@@ -1,0 +1,27 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: devlab-postgres
+    environment:
+      POSTGRES_DB: devlab
+      POSTGRES_USER: devlab
+      POSTGRES_PASSWORD: devlab
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U devlab -d devlab"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7
+    container_name: devlab-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
